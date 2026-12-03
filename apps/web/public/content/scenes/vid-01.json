@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "vid-01",
+  "type": "video",
+  "title": "Church Museum — 360° video",
+  "description": "20 s H.264 equirectangular clip generated from the CC0 panorama (yaw rotation + light cycle). Synthetic demo footage, not a real capture. Hotspots appear at set times.",
+  "registration": "independent-example",
+  "assets": [
+    {
+      "id": "orbit",
+      "format": "mp4",
+      "url": "../../assets/video/church-orbit-360.mp4",
+      "licenseId": "asset-video-church",
+      "role": "primary",
+      "sizeBytes": 2394498
+    }
+  ],
+  "camera": {
+    "type": "video",
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 80
+  },
+  "options": {
+    "loop": true,
+    "autoplay": true
+  },
+  "hotspots": [
+    {
+      "id": "vid-back",
+      "label": "Back to panorama",
+      "anchor": {
+        "type": "video",
+        "start": 0,
+        "end": 10,
+        "yaw": -30,
+        "pitch": -5
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "pan-02"
+      }
+    },
+    {
+      "id": "vid-map",
+      "label": "Return to district map",
+      "anchor": {
+        "type": "video",
+        "start": 8,
+        "end": 20,
+        "yaw": 30,
+        "pitch": -5
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "geo-01"
+      }
+    }
+  ]
+}

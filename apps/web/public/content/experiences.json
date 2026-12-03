@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "experiences": [
+    {
+      "schemaVersion": 1,
+      "id": "habitat-tour",
+      "title": "Spatial Habitat Explorer",
+      "description": "City overview → building → reality capture → 360° panorama → 360° video, across CesiumJS, Three.js and PlayCanvas.",
+      "disclaimer": "Independent examples, not a registered digital twin: the district and the Habitat Museum are fictional procedural models placed at a real coordinate for demonstration; the Gaussian splat, panoramas and video show different, unrelated real places.",
+      "startSceneId": "geo-01",
+      "sceneIds": [
+        "geo-01",
+        "arch-01",
+        "scan-01",
+        "pan-01",
+        "pan-02",
+        "vid-01"
+      ]
+    }
+  ]
+}

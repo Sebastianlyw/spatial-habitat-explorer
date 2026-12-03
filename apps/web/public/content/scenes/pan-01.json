@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "pan-01",
+  "type": "panorama",
+  "title": "Museum of Ethnography — 360°",
+  "description": "Equirectangular panorama (Poly Haven, CC0). Loads a 1024×512 preview first, then swaps to 4096×2048.",
+  "registration": "independent-example",
+  "assets": [
+    {
+      "id": "pano-preview",
+      "format": "jpg",
+      "url": "../../assets/panorama/pano-ethnography-preview.jpg",
+      "licenseId": "asset-pano-ethnography",
+      "role": "preview",
+      "sizeBytes": 77281
+    },
+    {
+      "id": "pano-full",
+      "format": "jpg",
+      "url": "../../assets/panorama/pano-ethnography-4k.jpg",
+      "licenseId": "asset-pano-ethnography",
+      "role": "primary",
+      "sizeBytes": 1594229
+    }
+  ],
+  "camera": {
+    "type": "spherical",
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 75
+  },
+  "hotspots": [
+    {
+      "id": "pan1-next",
+      "label": "Church museum",
+      "description": "Jump to the second panorama node (view direction is kept).",
+      "anchor": {
+        "type": "spherical",
+        "yaw": 60,
+        "pitch": -5
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "pan-02",
+        "keepOrientation": true
+      }
+    },
+    {
+      "id": "pan1-building",
+      "label": "Back to building",
+      "anchor": {
+        "type": "spherical",
+        "yaw": -120,
+        "pitch": -8
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "arch-01"
+      }
+    },
+    {
+      "id": "pan1-cabinet",
+      "label": "Display cabinets",
+      "description": "Antique display cases with warm wood reflections.",
+      "anchor": {
+        "type": "spherical",
+        "yaw": -35,
+        "pitch": -12
+      },
+      "action": {
+        "type": "info"
+      }
+    }
+  ]
+}

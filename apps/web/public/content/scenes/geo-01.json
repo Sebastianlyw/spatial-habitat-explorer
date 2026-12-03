@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "geo-01",
+  "type": "geospatial",
+  "title": "City overview — Habitat District",
+  "description": "Fictional procedural district streamed as 3D Tiles (2 LOD levels) with a geo-anchored GLB placed via an explicit WGS84 → ENU transform. Base map: OpenStreetMap, falling back to bundled Natural Earth II offline imagery.",
+  "registration": "georeferenced",
+  "assets": [
+    {
+      "id": "district",
+      "format": "3dtiles",
+      "url": "../../assets/tiles/district/tileset.json",
+      "licenseId": "asset-tiles-district",
+      "role": "tileset",
+      "anchor": {
+        "type": "geographic",
+        "longitude": 174.7555,
+        "latitude": -36.8405,
+        "height": 0
+      }
+    },
+    {
+      "id": "museum",
+      "format": "glb",
+      "url": "../../assets/mesh/habitat-museum.glb",
+      "licenseId": "asset-mesh-museum",
+      "role": "anchored-model",
+      "anchor": {
+        "type": "geographic",
+        "longitude": 174.7555,
+        "latitude": -36.8405,
+        "height": 0
+      },
+      "headingDeg": 0,
+      "sizeBytes": 49344
+    }
+  ],
+  "camera": {
+    "type": "geographic",
+    "longitude": 174.756,
+    "latitude": -36.849,
+    "height": 520,
+    "heading": 0,
+    "pitch": -28,
+    "roll": 0
+  },
+  "hotspots": [
+    {
+      "id": "geo-poi-museum",
+      "label": "Habitat Museum",
+      "description": "Fictional museum building (geo-anchored GLB, ENU frame at the plaza). Opens the architectural viewer.",
+      "anchor": {
+        "type": "geographic",
+        "longitude": 174.7555,
+        "latitude": -36.8405,
+        "height": 22
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "arch-01"
+      },
+      "camera": {
+        "type": "geographic",
+        "longitude": 174.7561,
+        "latitude": -36.8427,
+        "height": 160,
+        "heading": -10,
+        "pitch": -30,
+        "roll": 0
+      }
+    },
+    {
+      "id": "geo-poi-capture",
+      "label": "Reality capture example",
+      "description": "Opens a real Gaussian-splat capture of a different, unrelated location (independent example).",
+      "anchor": {
+        "type": "geographic",
+        "longitude": 174.7537,
+        "latitude": -36.8393,
+        "height": 40
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "scan-01"
+      }
+    },
+    {
+      "id": "geo-poi-towers",
+      "label": "District towers",
+      "description": "Procedural blocks — zoom in to see the 3D Tiles LOD switch from massing blocks to individual buildings.",
+      "anchor": {
+        "type": "geographic",
+        "longitude": 174.7577,
+        "latitude": -36.8387,
+        "height": 90
+      },
+      "action": {
+        "type": "focus"
+      }
+    }
+  ]
+}

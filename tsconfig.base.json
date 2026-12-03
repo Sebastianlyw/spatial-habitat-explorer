@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": false,
+    "useDefineForClassFields": true,
+    "types": [
+      "jest",
+      "node"
+    ],
+    "paths": {
+      "@she/shared-types": [
+        "./packages/shared-types/src/index.ts"
+      ],
+      "@she/content": [
+        "./packages/content/src/index.ts"
+      ],
+      "@she/viewer-core": [
+        "./packages/viewer-core/src/index.ts"
+      ],
+      "@she/viewer-cesium": [
+        "./packages/viewer-cesium/src/index.ts"
+      ],
+      "@she/viewer-three": [
+        "./packages/viewer-three/src/index.ts"
+      ],
+      "@she/viewer-playcanvas": [
+        "./packages/viewer-playcanvas/src/index.ts"
+      ],
+      "@she/performance-monitor": [
+        "./packages/performance-monitor/src/index.ts"
+      ]
+    }
+  }
+}

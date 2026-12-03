@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "scan-01",
+  "type": "splat",
+  "title": "Reality capture — apartment interior",
+  "description": "Real Gaussian-splat capture “SA3D_R&D_XP47” by Stéphane Agullo (CC BY 4.0), cleaned and re-encoded to SOG with the SuperSplat toolchain. Independent example: not the Habitat Museum.",
+  "registration": "independent-example",
+  "assets": [
+    {
+      "id": "apartment",
+      "format": "sog",
+      "url": "../../assets/splats/apartment.sog",
+      "licenseId": "asset-splat-apartment",
+      "role": "primary",
+      "sizeBytes": 7981823
+    },
+    {
+      "id": "apartment-low",
+      "format": "sog",
+      "url": "../../assets/splats/apartment-low.sog",
+      "licenseId": "asset-splat-apartment",
+      "role": "low-quality",
+      "sizeBytes": 4063309
+    }
+  ],
+  "camera": {
+    "type": "local",
+    "position": [
+      2.5,
+      1.6,
+      -2.5
+    ],
+    "target": [
+      8,
+      1,
+      -6.5
+    ],
+    "fov": 60
+  },
+  "options": {
+    "rotation": [
+      0,
+      0,
+      180
+    ],
+    "floorY": -0.2,
+    "gaussianCount": 661466,
+    "stats": {
+      "uncompressedPlyBytes": 37042458,
+      "sogBytes": 7981823,
+      "sogLowBytes": 4063309,
+      "sourceSogBytes": 8379050
+    }
+  },
+  "hotspots": [
+    {
+      "id": "scan-poi-pano",
+      "label": "Explore panorama",
+      "description": "Continue to a 360° museum panorama.",
+      "anchor": {
+        "type": "local",
+        "position": [
+          9.2,
+          1.3,
+          -4.7
+        ]
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "pan-01"
+      }
+    },
+    {
+      "id": "scan-poi-building",
+      "label": "Back to building",
+      "anchor": {
+        "type": "local",
+        "position": [
+          3.2,
+          1.2,
+          -6.8
+        ]
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "arch-01"
+      }
+    }
+  ]
+}

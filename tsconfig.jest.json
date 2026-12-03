@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node10",
+    "isolatedModules": true,
+    "ignoreDeprecations": "6.0",
+    "types": [
+      "jest",
+      "node",
+      "@testing-library/jest-dom"
+    ],
+    "allowJs": true,
+    "rootDir": ".",
+    "outDir": "./node_modules/.cache/ts-jest-out"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "arch-01",
+  "type": "mesh",
+  "title": "Habitat Museum — architecture",
+  "description": "Meshopt-compressed GLB with PBR materials and HDRI lighting. Click building parts to inspect them; use the section cut to look inside floors.",
+  "registration": "independent-example",
+  "assets": [
+    {
+      "id": "museum",
+      "format": "glb",
+      "url": "../../assets/mesh/habitat-museum.glb",
+      "licenseId": "asset-mesh-museum",
+      "role": "primary",
+      "sizeBytes": 49344
+    },
+    {
+      "id": "studio-hdri",
+      "format": "hdr",
+      "url": "../../assets/hdri/brown_photostudio_02_1k.hdr",
+      "licenseId": "asset-hdri-studio",
+      "role": "environment"
+    }
+  ],
+  "camera": {
+    "type": "local",
+    "position": [
+      48,
+      26,
+      58
+    ],
+    "target": [
+      0,
+      7,
+      0
+    ],
+    "fov": 45
+  },
+  "options": {
+    "sectionMax": 18,
+    "sun": {
+      "azimuth": 140,
+      "elevation": 42
+    },
+    "trees": 160
+  },
+  "hotspots": [
+    {
+      "id": "arch-poi-entrance",
+      "label": "Enter reality capture",
+      "description": "Entrance canopy. Continues to the Gaussian-splat capture (a different, real place).",
+      "anchor": {
+        "type": "local",
+        "position": [
+          0,
+          5.2,
+          16
+        ]
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "scan-01"
+      }
+    },
+    {
+      "id": "arch-poi-lobby",
+      "label": "Gallery panorama",
+      "description": "Ground-floor gallery. Opens a 360° museum panorama (independent example).",
+      "anchor": {
+        "type": "local",
+        "position": [
+          -9,
+          2.2,
+          6
+        ]
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "pan-01"
+      }
+    },
+    {
+      "id": "arch-poi-roof",
+      "label": "Roof garden",
+      "description": "Planted roof with a skylight over the atrium.",
+      "anchor": {
+        "type": "local",
+        "position": [
+          -4,
+          17.5,
+          0
+        ]
+      },
+      "action": {
+        "type": "focus"
+      },
+      "camera": {
+        "type": "local",
+        "position": [
+          -22,
+          34,
+          26
+        ],
+        "target": [
+          -4,
+          16,
+          0
+        ]
+      }
+    },
+    {
+      "id": "arch-poi-sculpture",
+      "label": "Plaza sculpture",
+      "description": "Brass sculpture on the entrance plaza.",
+      "anchor": {
+        "type": "local",
+        "position": [
+          -14,
+          6,
+          18
+        ]
+      },
+      "action": {
+        "type": "focus"
+      },
+      "camera": {
+        "type": "local",
+        "position": [
+          -4,
+          5,
+          32
+        ],
+        "target": [
+          -14,
+          3,
+          18
+        ]
+      }
+    },
+    {
+      "id": "arch-poi-map",
+      "label": "Back to district map",
+      "anchor": {
+        "type": "local",
+        "position": [
+          13,
+          19,
+          -8
+        ]
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "geo-01"
+      }
+    }
+  ]
+}

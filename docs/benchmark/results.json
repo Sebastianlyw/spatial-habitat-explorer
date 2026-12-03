@@ -1,0 +1,131 @@
+{
+  "recordedAt": "2026-12-03T00:02:39.615Z",
+  "browser": "chromium",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "devicePixelRatio": 1,
+    "viewport": "1280x800",
+    "hardwareConcurrency": 16
+  },
+  "startup": {
+    "uiReadyMs": 171,
+    "firstInteractivePreviewMs": 1580
+  },
+  "network": "localhost (vite preview, production build); browser cache enabled within the run",
+  "qualityMode": "balanced (manual)",
+  "caveat": "Software rendering (SwiftShader): FPS/frame times are NOT representative of GPU devices. Re-run `pnpm benchmark` on target hardware.",
+  "scenes": [
+    {
+      "scene": "geo-01",
+      "coldLoadMs": 1580,
+      "fps": 9.8,
+      "frameTimeP50Ms": 117.2,
+      "frameTimeP95Ms": 176.9,
+      "drawCalls": null,
+      "triangles": null,
+      "gaussians": null,
+      "textureMemoryEstimateBytes": null,
+      "bufferMemoryEstimateBytes": 438480,
+      "pixelRatio": 1
+    },
+    {
+      "scene": "arch-01",
+      "coldLoadMs": 1588,
+      "fps": 15.5,
+      "frameTimeP50Ms": 66.6,
+      "frameTimeP95Ms": 66.8,
+      "drawCalls": 61,
+      "triangles": 118276,
+      "gaussians": null,
+      "textureMemoryEstimateBytes": 0,
+      "bufferMemoryEstimateBytes": 148136,
+      "pixelRatio": 1
+    },
+    {
+      "scene": "scan-01",
+      "coldLoadMs": 841,
+      "fps": 6.4,
+      "frameTimeP50Ms": 231.8,
+      "frameTimeP95Ms": 243.8,
+      "drawCalls": 1,
+      "triangles": null,
+      "gaussians": 661466,
+      "textureMemoryEstimateBytes": 42333824,
+      "bufferMemoryEstimateBytes": null,
+      "pixelRatio": 1
+    },
+    {
+      "scene": "pan-01",
+      "coldLoadMs": 99,
+      "fps": 60,
+      "frameTimeP50Ms": 16.7,
+      "frameTimeP95Ms": 16.7,
+      "drawCalls": 1,
+      "triangles": 3968,
+      "gaussians": null,
+      "textureMemoryEstimateBytes": 33554432,
+      "bufferMemoryEstimateBytes": 92448,
+      "pixelRatio": 1
+    },
+    {
+      "scene": "pan-02",
+      "coldLoadMs": 22,
+      "fps": 60,
+      "frameTimeP50Ms": 16.7,
+      "frameTimeP95Ms": 16.8,
+      "drawCalls": 1,
+      "triangles": 3968,
+      "gaussians": null,
+      "textureMemoryEstimateBytes": 33554432,
+      "bufferMemoryEstimateBytes": 92448,
+      "pixelRatio": 1
+    },
+    {
+      "scene": "vid-01",
+      "coldLoadMs": 315,
+      "fps": 17.7,
+      "frameTimeP50Ms": 66.6,
+      "frameTimeP95Ms": 83.3,
+      "drawCalls": 1,
+      "triangles": 3968,
+      "gaussians": null,
+      "textureMemoryEstimateBytes": 8388608,
+      "bufferMemoryEstimateBytes": 92448,
+      "pixelRatio": 1
+    }
+  ],
+  "cachedSwitch": {
+    "pan-01→pan-02 (ms)": 26,
+    "pan-02→pan-01 (ms)": 13
+  },
+  "stability": {
+    "switches": 20,
+    "switchMsP50": 838,
+    "switchMsMax": 1864,
+    "liveViewersAfter": [
+      "video",
+      "mesh"
+    ],
+    "viewerHostsAfter": 2,
+    "canvasesAfter": 1,
+    "threeResourcesBefore": {
+      "geometries": 29,
+      "textures": 11,
+      "programs": 8,
+      "sceneObjects": 48,
+      "hotspots": 5,
+      "sharedRenderers": 1
+    },
+    "threeResourcesAfter": {
+      "geometries": 29,
+      "textures": 5,
+      "programs": 8,
+      "sceneObjects": 48,
+      "hotspots": 5,
+      "sharedRenderers": 1
+    },
+    "jsHeapBeforeBytes": 86400000,
+    "jsHeapAfterBytes": 86400000
+  }
+}

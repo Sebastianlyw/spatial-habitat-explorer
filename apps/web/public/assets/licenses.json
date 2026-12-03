@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T22:51:14.513Z",
+  "assets": [
+    {
+      "id": "asset-splat-apartment",
+      "title": "SA3D_R&D_XP47 (apartment interior Gaussian splat)",
+      "kind": "gaussian-splat",
+      "author": "Stéphane Agullo (https://sa3d.fr)",
+      "sourceUrl": "https://superspl.at/view?id=cdcec084",
+      "downloadUrl": "https://raw.githubusercontent.com/playcanvas/engine/main/examples/assets/splats/apartment.sog",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "“SA3D_R&D_XP47” by Stéphane Agullo, CC BY 4.0, via SuperSplat / PlayCanvas examples.",
+      "downloadedAt": "2026-12-02",
+      "modifications": [
+        "SuperSplat toolchain (@playcanvas/splat-transform 3.13.1): decoded SOG → PLY, removed NaN/degenerate Gaussians (-N), Morton-reordered (-m), re-encoded SOG.",
+        "Low profile variant: 50% uniform decimation (-d 50%) before SOG encoding."
+      ],
+      "stats": {
+        "format": "sog",
+        "sourceFormat": "sog",
+        "gaussianCount": 661466,
+        "gaussianCountLow": 330733,
+        "sourceGaussianCount": 661466,
+        "shBands": 0,
+        "uncompressedPlyBytes": 37042458,
+        "sourceBytes": 8379050
+      },
+      "files": [
+        {
+          "path": "assets/splats/apartment.sog",
+          "bytes": 7981823,
+          "sha256": "b8900df91f8ecad6ba75014b516938f61ee8888f56eb685f83008fdec56b4109"
+        },
+        {
+          "path": "assets/splats/apartment-low.sog",
+          "bytes": 4063309,
+          "sha256": "cf8ef752ee547ab7e88832dc1ca4e265611d99a5aa116a0268de6fcef055d23e"
+        }
+      ]
+    },
+    {
+      "id": "asset-pano-ethnography",
+      "title": "Museum of Ethnography (Poly Haven HDRI, tonemapped)",
+      "kind": "panorama",
+      "author": "Oliksiy Yakovlyev",
+      "sourceUrl": "https://polyhaven.com/a/museum_of_ethnography",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/museum_of_ethnography.jpg",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "attribution": "Museum of Ethnography by Oliksiy Yakovlyev, Poly Haven (CC0).",
+      "downloadedAt": "2026-12-02",
+      "modifications": [
+        "Resized to 4096×2048 (high) and 1024×512 (preview) equirectangular JPEG with sharp/mozjpeg."
+      ],
+      "stats": {
+        "sourceBytes": 7647250,
+        "width": 4096,
+        "height": 2048
+      },
+      "files": [
+        {
+          "path": "assets/panorama/pano-ethnography-4k.jpg",
+          "bytes": 1594229,
+          "sha256": "01091d1c849609f9ee328309c409af605d6cfd679f82ad23a9674e5df6312da8"
+        },
+        {
+          "path": "assets/panorama/pano-ethnography-preview.jpg",
+          "bytes": 77281,
+          "sha256": "83844d3ea58bcf788a70cc7a5a01e52d3bb1e508eceb3658fadd8e8edb06047c"
+        }
+      ]
+    },
+    {
+      "id": "asset-pano-church",
+      "title": "Church Museum (Poly Haven HDRI, tonemapped)",
+      "kind": "panorama",
+      "author": "Dario Barresi",
+      "sourceUrl": "https://polyhaven.com/a/church_museum",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/church_museum.jpg",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "attribution": "Church Museum by Dario Barresi, Poly Haven (CC0).",
+      "downloadedAt": "2026-12-02",
+      "modifications": [
+        "Resized to 4096×2048 (high) and 1024×512 (preview) equirectangular JPEG with sharp/mozjpeg."
+      ],
+      "stats": {
+        "sourceBytes": 47838649,
+        "width": 4096,
+        "height": 2048
+      },
+      "files": [
+        {
+          "path": "assets/panorama/pano-church-4k.jpg",
+          "bytes": 1514371,
+          "sha256": "22e5579329a9628b8905e46075dcce9568eaa47ec2a39eae5e35b72f267c71b1"
+        },
+        {
+          "path": "assets/panorama/pano-church-preview.jpg",
+          "bytes": 68248,
+          "sha256": "4afe69ba6c51833658cd3863c79341eef632eea44acbd38b77a5b815db084de0"
+        }
+      ]
+    },
+    {
+      "id": "asset-hdri-studio",
+      "title": "Brown Photostudio 02 (1k HDRI)",
+      "kind": "hdri",
+      "author": "Sergej Majboroda",
+      "sourceUrl": "https://polyhaven.com/a/brown_photostudio_02",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/brown_photostudio_02_1k.hdr",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "attribution": "Brown Photostudio 02 by Sergej Majboroda, Poly Haven (CC0).",
+      "downloadedAt": "2026-12-02",
+      "modifications": [
+        "None (1k Radiance HDR used for image-based lighting)."
+      ],
+      "files": [
+        {
+          "path": "assets/hdri/brown_photostudio_02_1k.hdr",
+          "bytes": 1648130,
+          "sha256": "469abc5e6035b6c450bae8adbb448f8d1fa7c51d9e384e501516c28352c91b58"
+        }
+      ]
+    },
+    {
+      "id": "asset-video-church",
+      "title": "Church Museum orbit (synthetic 360° video)",
+      "kind": "video",
+      "author": "Spatial Habitat Explorer (derived from Poly Haven “Church Museum”, CC0)",
+      "sourceUrl": "https://polyhaven.com/a/church_museum",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "attribution": "Derived from Church Museum, Poly Haven (CC0).",
+      "downloadedAt": "2026-12-02",
+      "modifications": [
+        "Generated with ffmpeg 6.1 (ffmpeg-static): 20 s, 30 fps, 2048×1024 H.264 MP4, faststart, no audio; horizontal scroll (yaw rotation) and brightness modulation. Not real captured footage."
+      ],
+      "files": [
+        {
+          "path": "assets/video/church-orbit-360.mp4",
+          "bytes": 2394498,
+          "sha256": "8ae36946488f7f4576f0892e50c4154f656f3ed7d800b137058c6aa6bbb29ed3"
+        }
+      ]
+    },
+    {
+      "id": "asset-mesh-museum",
+      "title": "Habitat Museum (fictional building, procedural GLB)",
+      "kind": "mesh",
+      "author": "Spatial Habitat Explorer — tools/generate-assets.mjs",
+      "sourceUrl": "tools/generate-assets.mjs",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Original procedural asset (fictional).",
+      "downloadedAt": "2026-12-02",
+      "modifications": [
+        "gltfpack -cc (meshopt compression + quantisation), node names / extras preserved."
+      ],
+      "stats": {
+        "uncompressedBytes": 267460,
+        "units": "metre",
+        "upAxis": "+Y",
+        "northAxis": "-Z (when geo-anchored)"
+      },
+      "files": [
+        {
+          "path": "assets/mesh/habitat-museum.glb",
+          "bytes": 49344,
+          "sha256": "a1f0fb2c32f585ebcc7bc898b3ce8f56b6fe592cb02eb8ada2fe6d7543c85485"
+        }
+      ]
+    },
+    {
+      "id": "asset-tiles-district",
+      "title": "Fictional district (3D Tiles 1.1, 2 LOD levels)",
+      "kind": "3d-tiles",
+      "author": "Spatial Habitat Explorer — tools/generate-assets.mjs",
+      "sourceUrl": "tools/generate-assets.mjs",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Original procedural asset (fictional buildings; not a survey of the real location).",
+      "downloadedAt": "2026-12-02",
+      "modifications": [
+        "Generated deterministically (seeded PRNG)."
+      ],
+      "files": [
+        {
+          "path": "assets/tiles/district/tileset.json",
+          "bytes": 2297,
+          "sha256": "941638ce8105a4c19ee85ea0b55f12bb7be7636b62a7e5d74db761e87b2c5f9a"
+        },
+        {
+          "path": "assets/tiles/district/lod0.glb",
+          "bytes": 35600,
+          "sha256": "a43ff2a2e78fcd69f3b73ce82099eba5eac1c4a6e9ce151251b4557ed78a8b46"
+        },
+        {
+          "path": "assets/tiles/district/lod1-sw.glb",
+          "bytes": 106192,
+          "sha256": "618e195efaf15439202450b0797ce9f23c68efba5b6e1af8d052eb6abecd30f1"
+        },
+        {
+          "path": "assets/tiles/district/lod1-se.glb",
+          "bytes": 104024,
+          "sha256": "cc954f51fa36d0aaa92e715b75b5256bd6ec41d6c14d32e4c52393b536a8a050"
+        },
+        {
+          "path": "assets/tiles/district/lod1-nw.glb",
+          "bytes": 104036,
+          "sha256": "1c7a398be48649591f4c481dc931c0dc48d65eec339d4ffa4899b327c8ab9a93"
+        },
+        {
+          "path": "assets/tiles/district/lod1-ne.glb",
+          "bytes": 99712,
+          "sha256": "18609f418d18ac6db597ba9d1e7e474272d96f9d2a4db2306541bf22d56b835c"
+        }
+      ]
+    },
+    {
+      "id": "service-osm",
+      "title": "OpenStreetMap standard tiles",
+      "kind": "map-service",
+      "author": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0 (data) — tile usage policy applies",
+      "licenseUrl": "https://operations.osmfoundation.org/policies/tiles/",
+      "attribution": "© OpenStreetMap contributors",
+      "downloadedAt": null,
+      "modifications": [
+        "Streamed at runtime; attribution shown in the Cesium credit bar."
+      ],
+      "files": []
+    },
+    {
+      "id": "service-natural-earth",
+      "title": "Natural Earth II (bundled with CesiumJS)",
+      "kind": "map-fallback",
+      "author": "Natural Earth / Cesium",
+      "sourceUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license": "Public domain",
+      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Natural Earth II imagery (public domain), offline fallback.",
+      "downloadedAt": null,
+      "modifications": [
+        "Used when OSM tiles are unavailable."
+      ],
+      "files": []
+    }
+  ]
+}

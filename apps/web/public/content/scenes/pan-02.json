@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "pan-02",
+  "type": "panorama",
+  "title": "Church Museum — 360°",
+  "description": "Second panorama node (Poly Haven, CC0). Hotspots link back, or on to the 360° video.",
+  "registration": "independent-example",
+  "assets": [
+    {
+      "id": "pano-preview",
+      "format": "jpg",
+      "url": "../../assets/panorama/pano-church-preview.jpg",
+      "licenseId": "asset-pano-church",
+      "role": "preview",
+      "sizeBytes": 68248
+    },
+    {
+      "id": "pano-full",
+      "format": "jpg",
+      "url": "../../assets/panorama/pano-church-4k.jpg",
+      "licenseId": "asset-pano-church",
+      "role": "primary",
+      "sizeBytes": 1514371
+    }
+  ],
+  "camera": {
+    "type": "spherical",
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 75
+  },
+  "hotspots": [
+    {
+      "id": "pan2-back",
+      "label": "Museum of Ethnography",
+      "anchor": {
+        "type": "spherical",
+        "yaw": -60,
+        "pitch": -5
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "pan-01",
+        "keepOrientation": true
+      }
+    },
+    {
+      "id": "pan2-video",
+      "label": "Watch 360° video",
+      "description": "Interactive 360° video of this room (synthetic, generated from the panorama).",
+      "anchor": {
+        "type": "spherical",
+        "yaw": 20,
+        "pitch": 5
+      },
+      "action": {
+        "type": "navigate",
+        "targetSceneId": "vid-01"
+      }
+    }
+  ]
+}
