@@ -2,10 +2,22 @@
   "id": "spatial-habitat-explorer",
   "name": "Spatial Habitat Explorer",
   "summary": "Multi-engine spatial viewer: CesiumJS geospatial tiles, Three.js architectural mesh and 360° media, and PlayCanvas Gaussian splats behind one interface. Independent example scenes; not a registered digital twin.",
-  "categories": ["GIS", "3D", "Graphics"],
-  "technologies": ["React", "CesiumJS", "Three.js", "PlayCanvas", "Gaussian Splatting", "TypeScript"],
-  "status": "planned",
+  "categories": [
+    "GIS",
+    "3D",
+    "Graphics"
+  ],
+  "technologies": [
+    "React",
+    "CesiumJS",
+    "Three.js",
+    "PlayCanvas",
+    "Gaussian Splatting",
+    "TypeScript"
+  ],
+  "status": "live",
   "featured": false,
+  "demoUrl": "https://sebastianlyw.github.io/spatial-habitat-explorer/",
   "thumbnail": "images/spatial-habitat.svg",
   "thumbnailAlt": "Conceptual globe, buildings and point cloud illustration, not a demo screenshot",
   "updatedAt": "2026-12-03"

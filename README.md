@@ -12,7 +12,7 @@ A web-first, multi-engine spatial visualisation platform. One React shell drives
 
 > **Independent examples, not a registered digital twin.** The district and the Habitat Museum are fictional procedural models placed at a real coordinate for demonstration. The Gaussian splat, panoramas and video show different, unrelated real places. Every non-geospatial scene carries `registration: "independent-example"` and is labelled so in the UI.
 
-Live demo (after the first Pages deployment): `https://sebastianlyw.github.io/spatial-habitat-explorer/`
+**Live demo:** https://sebastianlyw.github.io/spatial-habitat-explorer/
 
 ---
 
@@ -164,7 +164,7 @@ One-time setup: under *Settings → Pages*, set Source to *GitHub Actions*. Larg
 
 ## Seb Portal integration
 
-The portal links to this app; it does not embed it (no Module Federation, shared state or proxy). `docs/portal-card.json` holds the card. It was added to `seb-portal/public/projects.json` with `status: "planned"`. The portal schema rejects a `demoUrl` unless `status` is `"live"`, so the URL is added and the status set to `live` after the first successful Pages deployment.
+The portal links to this app; it does not embed it (no Module Federation, shared state or proxy). `docs/portal-card.json` holds the card, which is published in `seb-portal/public/projects.json` with `status: "live"` and the `demoUrl` above.
 
 ## Known limitations
 
