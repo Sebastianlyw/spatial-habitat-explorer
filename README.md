@@ -164,7 +164,7 @@ One-time setup: under *Settings → Pages*, set Source to *GitHub Actions*. Larg
 
 ## Seb Portal integration
 
-The portal links to this app; it does not embed it (no Module Federation, shared state or proxy). `docs/portal-card.json` holds the card, which is published in `seb-portal/public/projects.json` with `status: "live"` and the `demoUrl` above.
+The app is deployed on its own. The portal only references its URL: it opens the demo in the portal's own demo frame, with no Module Federation, shared state or API proxy. `docs/portal-card.json` holds the card, which is published in `seb-portal/public/projects.json` with `status: "live"` and the `demoUrl` above.
 
 ## Known limitations
 
