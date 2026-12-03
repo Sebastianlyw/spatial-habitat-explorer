@@ -1,3 +1,4 @@
+import type { DeviceBenchmarkResult } from './device-benchmark';
 import { create } from 'zustand';
 import type { Experience, LicenseRecord, QualityLevel, QualityMode, SceneDefinition, ViewerType } from '@she/shared-types';
 import type { ViewerStatus } from '@she/viewer-core';
@@ -17,6 +18,13 @@ export interface Notice {
  * Low-frequency UI state only. Camera / per-frame data never goes through React state: the engines own their
  * render loops and the diagnostics panel polls metrics on a timer.
  */
+export interface BenchmarkState {
+  state: 'idle' | 'running' | 'done' | 'error';
+  message: string;
+  result: DeviceBenchmarkResult | null;
+  error: string | null;
+}
+
 export interface AppState {
   contentStatus: 'loading' | 'ready' | 'error';
   contentError: string | null;
@@ -44,6 +52,7 @@ export interface AppState {
   creditsOpen: boolean;
   sheetOpen: boolean;
   manager: SceneManager | null;
+  benchmark: BenchmarkState;
 
   set: (patch: Partial<AppState>) => void;
   notify: (message: string) => void;
@@ -89,6 +98,7 @@ export const createAppStore = () =>
     creditsOpen: false,
     sheetOpen: false,
     manager: null,
+    benchmark: { state: 'idle', message: '', result: null, error: null },
     set: (patch) => set(patch),
     notify: (message) =>
       set((s) => {

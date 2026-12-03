@@ -1,6 +1,7 @@
 import { formatBytes } from '@she/performance-monitor';
 import { useAppStore, useStoreApi } from '../context';
 import { Dialog } from './Dialog';
+import { startDeviceBenchmark } from './BenchmarkPanel';
 
 const persist = (key: string, v: boolean) => {
   try {
@@ -58,6 +59,13 @@ export function SettingsDialog() {
             <li>360° video: Space plays or pauses.</li>
             <li>Every hotspot is also listed in the Hotspots panel.</li>
           </ul>
+        </div>
+        <div className="rounded-lg border border-slate-700 p-3 text-xs">
+          <p className="mb-1 font-semibold text-slate-200">Device benchmark</p>
+          <p className="mb-2 text-slate-400">Loads every scene, measures FPS and frame times for 5 s each (about a minute), then lets you copy the results as JSON. Nothing is uploaded.</p>
+          <button type="button" className="rounded-md bg-sky-600 px-3 py-1.5 font-semibold text-white hover:bg-sky-500" onClick={() => void startDeviceBenchmark(api)}>
+            Run device benchmark
+          </button>
         </div>
         <button
           type="button"

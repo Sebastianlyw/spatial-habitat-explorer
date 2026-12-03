@@ -7,6 +7,13 @@ import { useAppStore } from '../context';
  * Diagnostics: polls the active viewer's metrics twice per second (never per frame through React).
  * Unavailable metrics show N/A; memory figures are labelled as estimates, not measured GPU memory.
  */
+/** Device testing aid: drops the visible viewer's WebGL context so the recovery path can be checked by hand. */
+function simulateContextLoss(): void {
+  const canvas = [...document.querySelectorAll<HTMLCanvasElement>('.she-viewer-host canvas')].find((c) => c.offsetParent !== null);
+  const gl = canvas?.getContext('webgl2') ?? canvas?.getContext('webgl');
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+}
+
 export function DiagnosticsPanel() {
   const manager = useAppStore((s) => s.manager);
   const qualityMode = useAppStore((s) => s.qualityMode);
@@ -79,6 +86,9 @@ export function DiagnosticsPanel() {
         </p>
       ))}
       <p className="mt-1 text-slate-500">Memory values are estimates from resource sizes, not measured GPU memory.</p>
+      <button type="button" onClick={simulateContextLoss} className="mt-2 rounded-md border border-slate-700 px-2 py-1 text-slate-300 hover:bg-slate-800">
+        Simulate context loss
+      </button>
     </section>
   );
 }

@@ -12,6 +12,7 @@ import { ViewerControls } from './components/ViewerControls';
 import { DiagnosticsPanel } from './components/DiagnosticsPanel';
 import { CreditsDialog, SettingsDialog } from './components/SettingsDialog';
 import { Notices } from './components/Notices';
+import { BenchmarkPanel } from './components/BenchmarkPanel';
 
 export function App({ services, store }: { services: AppServices; store?: AppStore }) {
   const [appStore] = useState(() => store ?? createAppStore());
@@ -84,6 +85,7 @@ function DesktopLayout() {
         <main className="relative min-w-0 flex-1" aria-label="3D viewport">
           <Viewport />
           <Notices />
+          <BenchmarkPanel />
           {diagnosticsOpen && (
             <div className="absolute bottom-3 left-3 z-20 w-72">
               <DiagnosticsPanel />
@@ -121,6 +123,7 @@ function MobileLayout() {
       <main className="absolute inset-0" aria-label="3D viewport">
         <Viewport />
         <Notices />
+        <BenchmarkPanel />
       </main>
       <section
         className={`absolute inset-x-0 bottom-0 z-30 flex flex-col rounded-t-2xl border-t border-slate-700 bg-slate-950/97 shadow-2xl transition-[max-height] duration-300 ${

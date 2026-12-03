@@ -151,7 +151,7 @@ Texture and buffer values are **estimates** computed from dimensions and formats
 
 ### Not yet measured
 
-Mobile hardware (target ≥ 30 FPS), Safari on macOS and iOS Safari have **no recorded numbers**. They need physical devices; see the test matrix below.
+Mobile hardware (target ≥ 30 FPS), Safari on macOS and iOS Safari have **no recorded numbers yet**. They need physical devices. The app has a built-in **Settings → Run device benchmark** that measures every scene on the device and copies a JSON report. The procedure is in [docs/device-testing.md](docs/device-testing.md).
 
 ---
 
@@ -161,12 +161,12 @@ Mobile hardware (target ≥ 30 FPS), Safari on macOS and iOS Safari have **no re
 | --- | --- | --- | --- |
 | Unit (Jest) | Coordinate maths (WGS84, ENU, Vincenty), spherical mapping, manifest schemas, repository (cache, retry, abort), quality controller, frame statistics, lifecycle and `ViewerManager` (abort, generations, LRU, visibility, 20 switches), OffscreenCanvas guard | `pnpm test`, CI | 82 tests pass (includes the 31 content tests) |
 | Content | Shipped manifests, scene graph, licences, file sizes and SHA-256 | `pnpm validate:content`, CI | 31 tests pass |
-| React Testing Library | Navigation, deep links, Back, loading / error / retry, content retry, keyboard, quality, hotspot list, notices, settings, diagnostics N/A, no-WebGL fallback, mobile sheet | `pnpm test`, CI | 19 tests pass |
-| Playwright, SwiftShader | Static base path, deep links, all five viewers + Back/Forward, canvas hotspots, keyboard, quality, asset / manifest / video errors, stalled-video timeout + Retry, **context-loss recovery for all four engines**, mobile layout (Pixel 7 emulation, touch look-around) | `pnpm test:e2e`, CI | 16 pass |
-| Playwright, **hardware GPU** | Same functional suite in **Microsoft Edge** and **Chromium** on the Radeon RX 7700 XT | `pnpm test:gpu` (local, headed) | 15 + 15 pass |
-| Playwright, **WebKit** | Same suite in Playwright's WebKit (Windows port) | `pnpm test:gpu` | 13 pass, 2 skipped: the mocked-video tests, because Playwright WebKit does not route `<video>` requests. The flow test skips its video step (see below). |
+| React Testing Library | Navigation, deep links, Back, loading / error / retry, content retry, keyboard, quality, hotspot list, notices, settings, diagnostics N/A, no-WebGL fallback, mobile sheet, device benchmark runner + UI | `pnpm test`, CI | 22 tests pass |
+| Playwright, SwiftShader | Static base path, deep links, all five viewers + Back/Forward, canvas hotspots, keyboard, quality, asset / manifest / video errors, stalled-video timeout + Retry, **context-loss recovery for all four engines**, mobile layout (Pixel 7 emulation, touch look-around), on-device benchmark end to end, *Simulate context loss* aid | `pnpm test:e2e`, CI | 18 pass |
+| Playwright, **hardware GPU** | Same functional suite in **Microsoft Edge** and **Chromium** on the Radeon RX 7700 XT | `pnpm test:gpu` (local, headed) | 16 + 16 pass |
+| Playwright, **WebKit** | Same suite in Playwright's WebKit (Windows port) | `pnpm test:gpu` | 14 pass, 2 skipped: the mocked-video tests, because Playwright WebKit does not route `<video>` requests. The flow test skips its video step (see below). |
 | Live site | All six scenes reach "ready" on https://sebastianlyw.github.io/spatial-habitat-explorer/ with no page errors | one-off check after deploy | pass |
-| **Manual / device** | **Safari (macOS), iOS Safari, Android Chrome**: touch, WebGL, video playback, context recovery | physical devices | **not yet done**, needs hardware this Windows machine does not have |
+| **Manual / device** | **Safari (macOS), iOS Safari, Android Chrome**: touch, WebGL, video playback, context recovery | physical devices, [checklist](docs/device-testing.md) (built-in benchmark + *Simulate context loss* aid) | **pending**: needs hardware this Windows machine does not have |
 
 Two real bugs were found and fixed by the browser runs:
 - WebKit had no globe: Cesium 1.148 does an unguarded `instanceof OffscreenCanvas`, which throws where `OffscreenCanvas` is missing (Safari < 16.4). It is now guarded.
@@ -174,7 +174,7 @@ Two real bugs were found and fixed by the browser runs:
 
 Open device question (video in WebKit): Playwright's Windows WebKit port is unreliable for MP4. In some runs the video plays (time advances, `readyState` 4) but the page gets no decoded pixels, not even through a 2D canvas, so the sphere stays black. In other runs it never buffers a byte (`readyState` 0 for 120 s). Chromium and Edge play the same file normally. This is a limitation of that port, not of Safari, so **video on real Safari and iOS Safari still needs a device check**.
 
-That investigation led to one more robustness fix: a video that makes no loading progress for 20 s now fails with a clear error and *Retry*, instead of showing "Loading… 0%" forever.
+Fixes from this round: the error overlay now stacks above the diagnostics panel, which used to cover *Restore 3D view*. Also, a video that makes no loading progress for 20 s now fails with a clear error and *Retry*, instead of showing "Loading… 0%" forever.
 
 ## Asset pipeline
 

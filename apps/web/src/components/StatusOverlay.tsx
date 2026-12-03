@@ -13,7 +13,7 @@ export function StatusOverlay() {
 
   if (contentReady && routeSceneId && !scene) {
     return (
-      <div role="alert" className="absolute inset-0 flex items-center justify-center bg-slate-950/70 p-6">
+      <div role="alert" className="absolute inset-0 z-40 flex items-center justify-center bg-slate-950/70 p-6">
         <div className="max-w-sm rounded-xl bg-slate-800 p-5 text-center">
           <h2 className="mb-2 font-semibold">Scene not found</h2>
           <p className="mb-4 text-sm text-slate-300">There is no scene called “{routeSceneId}”.</p>
@@ -49,7 +49,7 @@ export function StatusOverlay() {
   if (status === 'error' || status === 'context-lost') {
     const lost = status === 'context-lost';
     return (
-      <div role="alert" className="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/75 p-6" data-testid="status-error">
+      <div role="alert" className="absolute inset-0 z-40 flex items-center justify-center bg-slate-950/75 p-6" data-testid="status-error">
         <div className="max-w-md rounded-xl border border-red-500/40 bg-slate-800 p-5">
           <h2 className="mb-2 font-semibold text-red-300">{lost ? 'Graphics context lost' : 'Scene failed to load'}</h2>
           <p className="mb-4 break-words text-sm text-slate-300">{error}</p>

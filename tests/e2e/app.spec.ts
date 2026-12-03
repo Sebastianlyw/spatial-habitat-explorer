@@ -166,3 +166,12 @@ test.describe('graphics context', () => {
     });
   }
 });
+
+test('the diagnostics "Simulate context loss" aid triggers the recovery path', async ({ page }) => {
+  await page.goto('./#/scene/arch-01');
+  await waitForScene(page, 'arch-01');
+  await page.getByRole('button', { name: 'Diagnostics' }).click();
+  await page.getByTestId('diagnostics').getByRole('button', { name: 'Simulate context loss' }).click();
+  await page.getByTestId('status-error').getByRole('button', { name: 'Restore 3D view' }).click();
+  await waitForScene(page, 'arch-01');
+});

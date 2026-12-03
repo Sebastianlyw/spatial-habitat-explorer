@@ -22,7 +22,8 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : [['list']],
   use: {
     baseURL: `http://localhost:${PORT}${BASE_PATH}`,
-    trace: 'retain-on-failure',
+    // Tracing records every frame of heavy software-rendered scenes and can push them past the timeout; trace retries only.
+    trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     launchOptions: { args: gpuArgs },
   },
