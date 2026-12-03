@@ -89,6 +89,8 @@ export class CesiumViewer implements IViewerAdapter {
       useBrowserRecommendedResolution: false,
       requestRenderMode: false,
       msaaSamples: 4,
+      // Errors are surfaced by our own StatusOverlay; Cesium's panel would cover its Retry / Restore buttons.
+      showRenderLoopErrors: false,
     });
     const v = this.viewer;
     v.scene.globe.depthTestAgainstTerrain = false;

@@ -19,7 +19,9 @@
     "benchmark": "playwright test --project=benchmark",
     "assets": "node tools/generate-assets.mjs",
     "assets:fetch": "node tools/fetch-assets.mjs",
-    "validate:content": "jest packages/content"
+    "validate:content": "jest packages/content",
+    "test:gpu": "playwright test --project=gpu-edge --project=gpu-chromium --project=gpu-webkit",
+    "benchmark:gpu": "playwright test --project=benchmark-gpu-edge --project=benchmark-gpu-chromium"
   },
   "devDependencies": {
     "typescript": "6.0.3",

@@ -21,7 +21,7 @@ type Metrics = {
   resources: Record<string, number>;
 };
 
-test('benchmark: per-scene frame times, cold vs cached switch, 20-switch stability', async ({ page, browserName }) => {
+test('benchmark: per-scene frame times, cold vs cached switch, 20-switch stability', async ({ page, browserName }, testInfo) => {
   test.setTimeout(15 * 60_000);
   const tStart = Date.now();
   await page.goto('./');
@@ -45,8 +45,16 @@ test('benchmark: per-scene frame times, cold vs cached switch, 20-switch stabili
 
   const metrics = () =>
     page.evaluate(() => (window as unknown as { __sheManager: { getMetrics(): unknown } }).__sheManager.getMetrics()) as Promise<Metrics>;
+  // Collect garbage first (needs --js-flags=--expose-gc) so the comparison shows retained memory, not pending garbage.
   const heap = () =>
-    page.evaluate(() => (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize ?? null);
+    page.evaluate(async () => {
+      const w = window as unknown as { gc?: () => void };
+      for (let i = 0; i < 3; i++) {
+        w.gc?.();
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      return (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize ?? null;
+    });
   const goto = async (id: string) => {
     const t0 = Date.now();
     await page.evaluate((sid) => (window.location.hash = `#/scene/${sid}`), id);
@@ -121,11 +129,13 @@ test('benchmark: per-scene frame times, cold vs cached switch, 20-switch stabili
       threeResourcesAfter: endRes,
       jsHeapBeforeBytes: startHeap,
       jsHeapAfterBytes: endHeap,
+      heapMeasuredAfterGc: true,
     },
   };
   const dir = join(process.cwd(), 'docs/benchmark');
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'results.json'), JSON.stringify(result, null, 2) + '\n');
+  const file = testInfo.project.name === 'benchmark' ? 'results.json' : `results-${testInfo.project.name.replace('benchmark-', '')}.json`;
+  writeFileSync(join(dir, file), JSON.stringify(result, null, 2) + '\n');
 
   // Stability assertions: bounded engine instances / DOM, no growth of three.js GPU resource counts.
   expect(live.length).toBeLessThanOrEqual(2);

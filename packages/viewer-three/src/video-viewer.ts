@@ -5,6 +5,9 @@ import { ThreeViewerBase } from './three-base';
 import { LookControls } from './look-controls';
 import { createInwardSphere, yawPitchToVector } from './sphere';
 
+/** A video load fails if no loading progress arrives for this long. */
+export const VIDEO_STALL_MS = 20_000;
+
 const RADIUS = 500;
 
 const fmt = (s: number) => {
@@ -167,7 +170,19 @@ export class VideoViewer extends ThreeViewerBase {
 
     const url = this.options.resolveUrl(asset.url, scene);
     await new Promise<void>((resolve, reject) => {
+      // Watchdog: some engines can stall without firing `error`; fail visibly (→ Retry) instead of loading forever.
+      let stallTimer: ReturnType<typeof setTimeout> | undefined;
+      const stall = () => {
+        cleanup();
+        reject(new Error(`Video did not finish loading (no progress for ${Math.round(VIDEO_STALL_MS / 1000)} s). Check the connection and retry.`));
+      };
+      const arm = () => {
+        clearTimeout(stallTimer);
+        stallTimer = setTimeout(stall, VIDEO_STALL_MS);
+      };
       const cleanup = () => {
+        clearTimeout(stallTimer);
+        video.removeEventListener('loadedmetadata', arm);
         video.removeEventListener('loadeddata', ok);
         video.removeEventListener('error', fail);
         video.removeEventListener('progress', prog);
@@ -187,7 +202,14 @@ export class VideoViewer extends ThreeViewerBase {
         cleanup();
         reject(abortError());
       };
+      let lastBuffered = 0;
       const prog = () => {
+        // Only real progress (more data buffered) resets the watchdog: WebKit can emit `progress` with no data.
+        const end = video.buffered.length ? video.buffered.end(video.buffered.length - 1) : 0;
+        if (end > lastBuffered) {
+          lastBuffered = end;
+          arm();
+        }
         if (video.duration > 0 && video.buffered.length) {
           const p = video.buffered.end(video.buffered.length - 1) / video.duration;
           this.loadProgress = p;
@@ -195,11 +217,13 @@ export class VideoViewer extends ThreeViewerBase {
         }
       };
       video.addEventListener('loadeddata', ok);
+      video.addEventListener('loadedmetadata', arm);
       video.addEventListener('error', fail);
       video.addEventListener('progress', prog);
       signal.addEventListener('abort', abort, { once: true });
       video.src = url;
       video.load();
+      arm();
     }).catch((e) => {
       if (this.video === video) this.releaseVideo();
       throw e;

@@ -32,7 +32,8 @@ pnpm build && pnpm preview   # production build on http://localhost:4173/spatial
 | `pnpm test` | Jest: unit (`packages/*`) + React Testing Library (`apps/web`) |
 | `pnpm validate:content` | Validates the shipped manifests, scene graph, licences and file checksums |
 | `pnpm test:e2e` | Playwright desktop + mobile against the production build (run `pnpm build` first) |
-| `pnpm benchmark` | Playwright benchmark → `docs/benchmark/results.json` |
+| `pnpm benchmark` | Playwright benchmark with SwiftShader → `docs/benchmark/results.json` |
+| `pnpm test:gpu` / `pnpm benchmark:gpu` | Local, headed runs on the hardware GPU in Edge, Chromium and WebKit → `docs/benchmark/results-gpu-*.json` |
 | `pnpm assets` / `pnpm assets:fetch` | Regenerate procedural assets / download + optimise third-party assets (see [Asset pipeline](#asset-pipeline)) |
 
 ### Environment
@@ -109,32 +110,71 @@ Details: [docs/architecture.md](docs/architecture.md) · coordinate systems and 
 
 ## Benchmark (real, measured)
 
-Recorded by `pnpm benchmark` (`tests/e2e/benchmark.spec.ts`). The raw output is in [docs/benchmark/results.json](docs/benchmark/results.json).
+Recorded by `tests/e2e/benchmark.spec.ts`. The raw output is in [`docs/benchmark/`](docs/benchmark/). Every scene is loaded cold, then sampled for 5 s at *Balanced* quality. The network is a localhost `vite preview` of the production build, with the browser cache cold at start and warm within the run.
 
-**Environment:** Chromium 159 headless on Windows 11, 16 logical cores, **SwiftShader software WebGL** (ANGLE/Vulkan, no GPU), viewport 1280×800, DPR 1, *Balanced* quality. The network is a localhost `vite preview` of the production build; the browser cache was cold at start and warm within the run.
+### Hardware GPU: `pnpm benchmark:gpu`
 
-> ⚠️ Software rendering is CPU-bound, so FPS and frame times here are **far below** what a GPU produces. They show relative scene cost only, not the desktop target of 55–60 FPS. Re-run `pnpm benchmark` (headed, with the `--use-angle=swiftshader` launch args removed in `playwright.config.ts`) on target hardware before quoting device numbers. GPU device measurements are **not yet recorded**.
+**Environment:** Windows 11 Pro, 16 logical cores, **AMD Radeon RX 7700 XT** (ANGLE / Direct3D 11), headed browser, viewport 1280×800, DPR 1. Browsers: Microsoft Edge 159 and Chromium 159. Frame rates are capped by the display refresh on this machine (about 55 Hz, through a remote-display session), so ~54.5 FPS means "vsync-bound", not GPU-bound. Every scene runs at the refresh cap with a p95 under 20 ms.
 
-| Scene | First load (ms) | FPS | Frame p50 / p95 (ms) | Draw calls | Triangles / Gaussians | Texture est. |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| geo-01 Map (cold start incl. page load) | 1580 | 10.1 | 112.3 / 185.7 | N/A | N/A | N/A |
-| arch-01 Mesh | 1588 | 17.1 | 50.1 / 66.7 | 61 | 118,276 tris | 0 (untextured PBR) |
-| scan-01 Splat | 841 | 6.3 | 226.2 / 232.9 | 1 | 661,466 Gaussians | 42.3 MB |
-| pan-01 Panorama (4K) | 99 | 60.0 | 16.7 / 16.8 | 1 | 3,968 tris | 33.6 MB |
-| pan-02 Panorama (4K) | 22 | 60.0 | 16.7 / 16.7 | 1 | 3,968 tris | 33.6 MB |
-| vid-01 360 Video | 315 | 19.4 | 50.0 / 66.7 | 1 | 3,968 tris | 8.4 MB |
+| Scene | Edge: first load · FPS · p50 / p95 | Chromium: first load · FPS · p50 / p95 | Draw calls | Triangles / Gaussians | Texture est. |
+| --- | --- | --- | ---: | ---: | ---: |
+| geo-01 Map (cold start incl. page load) | 1240 ms · 54.8 · 18.2 / 19.0 | 1362 ms · 55.0 · 18.2 / 19.1 | N/A | N/A | N/A |
+| arch-01 Mesh | 603 ms · 54.3 · 18.4 / 19.2 | 596 ms · 53.8 · 18.6 / 19.6 | 61 | 118,276 tris | 0 (untextured PBR) |
+| scan-01 Splat | 795 ms · 54.5 · 18.3 / 18.9 | 787 ms · 54.5 · 18.3 / 19.2 | 1 | 661,466 Gaussians | 42.3 MB |
+| pan-01 Panorama (4K) | 42 ms · 54.4 · 18.4 / 19.1 | 279 ms · 54.5 · 18.3 / 19.1 | 1 | 3,968 tris | 33.6 MB |
+| pan-02 Panorama (4K) | 47 ms · 54.1 · 18.4 / 19.5 | 19 ms · 54.5 · 18.3 / 19.0 | 1 | 3,968 tris | 33.6 MB |
+| vid-01 360 Video | 294 ms · 54.1 · 18.4 / 19.5 | 299 ms · 53.8 · 18.5 / 19.7 | 1 | 3,968 tris | 8.4 MB |
 
-| Budget | Target | Measured (this environment) |
+| Budget | Target | Measured (Edge / Chromium, hardware GPU) |
 | --- | --- | --- |
-| UI shell visible | ≤ 2 s | **0.17 s** |
-| First interactive preview | ≤ 5 s | **1.58 s** (Cesium globe + tiles) |
+| Desktop FPS | 55–60 | **≈ 54.5 in every scene**: the display-refresh cap of this machine; p95 ≤ 19.7 ms |
+| UI shell visible | ≤ 2 s | **0.25 s / 0.40 s** |
+| First interactive preview | ≤ 5 s | **1.24 s / 1.36 s** (Cesium globe + tiles) |
 | Initial bundle | ≤ 500 KB gzip | **110 KB** gzip JS |
-| Cached switch (pan-01 ⇄ pan-02) | ≤ 1 s | **11 ms / 14 ms** |
-| Stability: 20 cross-engine switches | no sustained growth | three.js geometries 29 → 29, textures 11 → 5, programs 8 → 8; JS heap 68.0 MB → 68.0 MB; 2 live viewers, 1 canvas after the run. Cross-engine switch p50 760 ms, max 1.7 s. |
+| Cached switch (pan-01 ⇄ pan-02) | ≤ 1 s | **19–24 ms / 13–15 ms** |
+| Cross-engine switch (20 switches) | — | p50 **280 ms / 285 ms**, max 423 ms / 841 ms |
+| Stability: no sustained growth | 20 switches | three.js geometries 29 → 29, textures 11 → 5, programs 8 → 8; 2 live viewers and 1 canvas afterwards. JS heap after forced GC: 49 → 64 MB over the first 20 switches, then **flat**: 46.5 / 40.9 / 49.0 / 49.3 / 50.4 MB after each block of 10 switches (50 total). This is warm caches levelling off (one kept-warm engine, panorama texture LRU), not a leak. |
+
+### Software rendering (CI-equivalent): `pnpm benchmark`
+
+**Environment:** headless Chromium 159, **SwiftShader** (CPU) WebGL, 1280×800, DPR 1. This is the only renderer available on GPU-less CI runners. It shows relative scene cost, not device performance.
+
+| Scene | First load (ms) | FPS | Frame p50 / p95 (ms) |
+| --- | ---: | ---: | ---: |
+| geo-01 Map | 1580 | 10.1 | 112.3 / 185.7 |
+| arch-01 Mesh | 1588 | 17.1 | 50.1 / 66.7 |
+| scan-01 Splat | 841 | 6.3 | 226.2 / 232.9 |
+| pan-01 / pan-02 Panorama | 99 / 22 | 60.0 | 16.7 / 16.8 |
+| vid-01 360 Video | 315 | 19.4 | 50.0 / 66.7 |
 
 Texture and buffer values are **estimates** computed from dimensions and formats, not measured GPU memory. The diagnostics panel labels them that way and shows N/A where an engine does not report a metric (for example, Cesium draw calls).
 
+### Not yet measured
+
+Mobile hardware (target ≥ 30 FPS), Safari on macOS and iOS Safari have **no recorded numbers**. They need physical devices; see the test matrix below.
+
 ---
+
+## Test matrix
+
+| Level | What runs | Where | Result |
+| --- | --- | --- | --- |
+| Unit (Jest) | Coordinate maths (WGS84, ENU, Vincenty), spherical mapping, manifest schemas, repository (cache, retry, abort), quality controller, frame statistics, lifecycle and `ViewerManager` (abort, generations, LRU, visibility, 20 switches), OffscreenCanvas guard | `pnpm test`, CI | 82 tests pass (includes the 31 content tests) |
+| Content | Shipped manifests, scene graph, licences, file sizes and SHA-256 | `pnpm validate:content`, CI | 31 tests pass |
+| React Testing Library | Navigation, deep links, Back, loading / error / retry, content retry, keyboard, quality, hotspot list, notices, settings, diagnostics N/A, no-WebGL fallback, mobile sheet | `pnpm test`, CI | 19 tests pass |
+| Playwright, SwiftShader | Static base path, deep links, all five viewers + Back/Forward, canvas hotspots, keyboard, quality, asset / manifest / video errors, stalled-video timeout + Retry, **context-loss recovery for all four engines**, mobile layout (Pixel 7 emulation, touch look-around) | `pnpm test:e2e`, CI | 16 pass |
+| Playwright, **hardware GPU** | Same functional suite in **Microsoft Edge** and **Chromium** on the Radeon RX 7700 XT | `pnpm test:gpu` (local, headed) | 15 + 15 pass |
+| Playwright, **WebKit** | Same suite in Playwright's WebKit (Windows port) | `pnpm test:gpu` | 13 pass, 2 skipped: the mocked-video tests, because Playwright WebKit does not route `<video>` requests. The flow test skips its video step (see below). |
+| Live site | All six scenes reach "ready" on https://sebastianlyw.github.io/spatial-habitat-explorer/ with no page errors | one-off check after deploy | pass |
+| **Manual / device** | **Safari (macOS), iOS Safari, Android Chrome**: touch, WebGL, video playback, context recovery | physical devices | **not yet done**, needs hardware this Windows machine does not have |
+
+Two real bugs were found and fixed by the browser runs:
+- WebKit had no globe: Cesium 1.148 does an unguarded `instanceof OffscreenCanvas`, which throws where `OffscreenCanvas` is missing (Safari < 16.4). It is now guarded.
+- After a lost Cesium context, Cesium's own error panel covered the *Restore 3D view* button. That panel is now disabled, and errors go through the app overlay.
+
+Open device question (video in WebKit): Playwright's Windows WebKit port is unreliable for MP4. In some runs the video plays (time advances, `readyState` 4) but the page gets no decoded pixels, not even through a 2D canvas, so the sphere stays black. In other runs it never buffers a byte (`readyState` 0 for 120 s). Chromium and Edge play the same file normally. This is a limitation of that port, not of Safari, so **video on real Safari and iOS Safari still needs a device check**.
+
+That investigation led to one more robustness fix: a video that makes no loading progress for 20 s now fails with a clear error and *Retry*, instead of showing "Loading… 0%" forever.
 
 ## Asset pipeline
 
@@ -170,6 +210,6 @@ The app is deployed on its own. The portal only references its URL: it opens the
 
 - GS-04 (streamed splat LOD) is not available, and GS-05 collision is a floor plane only.
 - No world terrain without an ion token; the ellipsoid is used.
-- Benchmark numbers are from software rendering. GPU device runs (Chrome, Edge, Safari, iOS Safari) remain a manual checklist item.
+- Hardware-GPU numbers exist for Edge and Chromium on one Windows desktop. Mobile devices, Safari and iOS Safari are not yet measured or tested on real hardware (see the test matrix).
 - The 360 video is synthetic.
 - Headless SwiftShader logs `glBlitFramebuffer` feedback-loop warnings for the panorama and video scenes. These are driver diagnostics with no visible effect.
